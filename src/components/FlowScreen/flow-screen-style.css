@@ -89,6 +89,9 @@
   background: var(--paper);
   font-size: 0.9375rem;
   font-weight: 700;
+  line-height: 1.3;
+  /* Buttons centre text by default; keep a wrapped label beside its icon */
+  text-align: left;
   cursor: pointer;
   transition: transform 120ms var(--ease-out), background-color 140ms ease;
 }
@@ -98,6 +101,7 @@
 }
 
 .flow-screen__help > span {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   width: 1.75rem;
