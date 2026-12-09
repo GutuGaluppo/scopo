@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "title": "Design System: Brief Builder",
+  "seededFrom": { "world": "games-toys-physics-play-brick-build-instructions", "seed": "04da268b5ea6f1a4" },
+  "extensions": {
+    "colorMeta": {
+      "sky": { "role": "neutral", "displayName": "Booklet Sky", "canonical": "#9fd6f2", "tonalRamp": ["#1f4a63", "#2f6d8f", "#4a93bb", "#6fb5dc", "#9fd6f2", "#bfe4f6", "#d7eef9", "#eef8fd"] },
+      "sky-pale": { "role": "neutral", "displayName": "Pale Sky", "canonical": "#d7eef9", "tonalRamp": ["#2a5568", "#3f7d99", "#6aa6c2", "#9cc9de", "#bcdeed", "#d7eef9", "#e6f5fb", "#f4fbfe"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#111418", "#3d5768", "#6f8796", "#9fb0ba", "#c9ced4", "#e3e7ea", "#f2f4f6", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#111418", "tonalRamp": ["#111418", "#1f3442", "#3d5768", "#5d7585", "#6f8796", "#9fb0ba", "#c9ced4", "#e3e7ea"] },
+      "red": { "role": "primary", "displayName": "Hero Red", "canonical": "#e5392b", "tonalRamp": ["#4a0f0a", "#7a1810", "#9e2017", "#c22a1e", "#e5392b", "#ee6e63", "#f6a39c", "#fbd6d2"] },
+      "red-ink": { "role": "primary", "displayName": "Pressed Red Ink", "canonical": "#c52a1e", "tonalRamp": ["#4a0f0a", "#7a1810", "#a92216", "#c52a1e", "#e5392b", "#ee6e63", "#f6a39c", "#fbd6d2"] },
+      "yellow": { "role": "secondary", "displayName": "Piece Yellow", "canonical": "#ffcb1f", "tonalRamp": ["#4d3b00", "#7a5d00", "#b88a00", "#e6ad00", "#ffcb1f", "#ffdb66", "#fff1bf", "#fff9e0"] },
+      "blue": { "role": "secondary", "displayName": "Guide Blue", "canonical": "#1e63d6", "tonalRamp": ["#0c2250", "#123a85", "#174fb0", "#1e63d6", "#2f6fe0", "#6b9aea", "#a5c3f3", "#d6e4fa"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1, wdth 108, max 15ch." },
+      "numeral": { "displayName": "Step Numeral", "purpose": "Giant step numbers on hero, spread frames, final page." },
+      "headline": { "displayName": "Headline", "purpose": "Landing section headings, wdth 106." },
+      "title": { "displayName": "Title", "purpose": "App question headings, wdth 104." },
+      "body": { "displayName": "Body", "purpose": "Plain-word instructions and help text, up to 62ch." },
+      "label": { "displayName": "Label", "purpose": "Pills, counts, form labels. Sentence case, never a kicker." },
+      "code": { "displayName": "Document Lines", "purpose": "Sample brief lines on the result page." }
+    },
+    "shadows": [
+      { "name": "focus-halo", "value": "0 0 0 4px #ffcb1f", "purpose": "Focused inputs and the hero field." },
+      { "name": "modal-lift", "value": "0 24px 60px -24px rgba(17, 20, 24, 0.55)", "purpose": "Guide modal only; the single soft shadow." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Press and small state changes." },
+      { "name": "ease-drop", "value": "cubic-bezier(0.2, 0.9, 0.3, 1)", "purpose": "Pieces descending onto seats." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Drawers and sheets." },
+      { "name": "piece-drop", "value": "560ms hero, 520ms frames, 360ms conditional question, 280-320ms tags and slots; settles 2px", "purpose": "The only animated idea. Reduced motion swaps to a 200ms fade." },
+      { "name": "press", "value": "translateY(2px) over 120ms", "purpose": "Buttons and option tiles." }
+    ],
+    "breakpoints": [
+      { "name": "frames-two", "value": "68rem" },
+      { "name": "stack", "value": "56rem" },
+      { "name": "sidebar-hidden", "value": "53.75rem" },
+      { "name": "phone", "value": "40rem" },
+      { "name": "narrow", "value": "26rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single primary action; presses 2px down.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start my brief</button>",
+      "css": ".ds-btn { min-height: 52px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 12px; font: 700 1rem var(--font-body); cursor: pointer; transition: transform 120ms var(--ease-out), background-color 140ms ease; } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; } .ds-btn-primary { background: var(--red-ink); color: #fff; } .ds-btn-primary:hover { background: #a92216; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on paper.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Go back</button>",
+      "css": ".ds-btn { min-height: 52px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 12px; font: 700 1rem var(--font-body); cursor: pointer; transition: transform 120ms var(--ease-out), background-color 140ms ease; } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; } .ds-btn-ghost { background: #fff; color: var(--ink); } .ds-btn-ghost:hover { background: var(--yellow-pale); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Free-form answer; yellow halo on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Name your project\">",
+      "css": ".ds-input { width: 100%; min-height: 52px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-size: 1.0625rem; outline: 0; transition: box-shadow 160ms var(--ease-out); } .ds-input::placeholder { color: #5d7585; } .ds-input:focus { box-shadow: 0 0 0 4px var(--yellow); }"
+    },
+    {
+      "name": "Option Tile",
+      "kind": "chip",
+      "refersTo": "option-tile",
+      "description": "A choice with a stud-socket mark; yellow when chosen.",
+      "html": "<button class=\"ds-option\"><span class=\"ds-mark\"></span><span><strong>Just me</strong><small>One person uses it</small></span></button>",
+      "css": ".ds-option { display: flex; gap: 12px; align-items: flex-start; min-height: 56px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; text-align: left; cursor: pointer; transition: transform 120ms var(--ease-out), background-color 120ms ease; } .ds-option:active { transform: translateY(2px); } .ds-option:hover { background: var(--yellow-pale); } .ds-option strong { display: block; font-weight: 700; } .ds-option small { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 0.875rem; } .ds-mark { flex: none; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50%; background: var(--sky-pale); }"
+    },
+    {
+      "name": "Call-out",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "A white box counting the pieces a step adds.",
+      "html": "<div class=\"ds-callout\"><span><svg width=\"36\" height=\"36\" viewBox=\"0 0 36 36\"><polygon points=\"4,14 18,22 18,32 4,24\" fill=\"#c22a1e\" stroke=\"#111418\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"18,22 32,14 32,24 18,32\" fill=\"#9e2017\" stroke=\"#111418\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"4,14 18,6 32,14 18,22\" fill=\"#e5392b\" stroke=\"#111418\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><b>1x</b></span></div>",
+      "css": ".ds-callout { display: inline-flex; padding: 8px 10px 6px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; } .ds-callout span { display: inline-grid; justify-items: center; gap: 2px; } .ds-callout b { font: 800 0.875rem/1 var(--font-display); }"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "sidebar-item-active",
+      "description": "Step list row; active is yellow with a keyline.",
+      "html": "<button class=\"ds-nav ds-nav-active\"><b>2</b><span>Who it is for</span></button>",
+      "css": ".ds-nav { display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: 8px; width: 16rem; min-height: 40px; padding: 4px 8px; border: 2px solid transparent; border-radius: 8px; background: none; color: var(--ink-soft); font: 600 0.9375rem var(--font-body); text-align: left; cursor: pointer; } .ds-nav b { font: 900 1.125rem var(--font-display); color: var(--ink); } .ds-nav:hover { background: var(--sky-pale); } .ds-nav-active { border-color: var(--ink); background: var(--yellow); color: var(--ink); }"
+    },
+    {
+      "name": "Progress Strip",
+      "kind": "custom",
+      "refersTo": "option-tile-selected",
+      "description": "One slot per step: dashed when empty, filled with that step's plastic when answered.",
+      "html": "<div class=\"ds-progress\"><i class=\"ds-slot ds-red\"></i><i class=\"ds-slot ds-blue\"></i><i class=\"ds-slot\"></i><i class=\"ds-slot\"></i></div>",
+      "css": ".ds-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; width: 12rem; } .ds-slot { display: block; height: 14px; border: 1.5px dashed rgba(17,20,24,0.45); border-radius: 3px; } .ds-red { border: 1.5px solid var(--ink); background: var(--red); } .ds-blue { border: 1.5px solid var(--ink); background: var(--blue); }"
+    },
+    {
+      "name": "Booklet Page",
+      "kind": "custom",
+      "refersTo": "plain-page",
+      "description": "A yellow page with a bold keyline holding a white card.",
+      "html": "<div class=\"ds-page\"><div class=\"ds-card\"><strong>Plain words first</strong><p>Technical terms sit underneath.</p></div></div>",
+      "css": ".ds-page { padding: 32px; border: 3px solid var(--ink); border-radius: 18px; background: var(--yellow); } .ds-card { display: grid; gap: 8px; padding: 24px; border: 3px solid var(--ink); border-radius: 18px; background: #fff; } .ds-card strong { font: 800 1.5rem/1.1 var(--font-display); } .ds-card p { margin: 0; color: var(--ink-soft); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Build-Instruction Book",
+    "overview": "Every screen is a page of a brick instruction booklet. A sky-blue page, white call-out boxes, huge step numerals, and one isometric model that gets built piece by piece. Flat plastic faces, one ink keyline around everything, dashed accent-blue arrows that say where a piece goes. The brief a person is writing is the model; each answered step is a piece placed. Two registers: landing is the full booklet, the app (Operate) is the same material made restrained, on a paler sky with no stud dots. Bricks appear only where a piece is placed or counted, never as decorative bullets or icons.",
+    "keyCharacteristics": [
+      "Ink keyline (2px, 3px for page-scale frames) on every drawn thing",
+      "Flat faces: no gradients on surfaces, no soft shadows on cards",
+      "Colour is plastic: red, blue, yellow, white, plate gray; sky is the page",
+      "Wide, heavy Anybody for numerals and headings; Figtree for reading",
+      "Motion is one idea: a piece drops, settles 2px, rests"
+    ],
+    "rules": [
+      { "name": "The Step One Red Rule", "body": "The first step is red in every surface; later steps cycle blue, yellow, white. Colour tells pieces apart and carries no meaning beyond that.", "section": "colors" },
+      { "name": "The Yellow Means Chosen Rule", "body": "In the app, yellow marks what is current or selected. Hover is pale yellow or pale sky, never a new hue.", "section": "colors" },
+      { "name": "The No Kicker Rule", "body": "Headings are not preceded by small caps labels or eyebrows. The numeral and call-out do that job.", "section": "typography" },
+      { "name": "The Plain Words Rule", "body": "Copy names things the way a non-technical person would; the technical term, if needed, is secondary detail beneath.", "section": "typography" },
+      { "name": "The Booklet Grammar", "body": "One model grows across the four frames, prior assembly is ghosted, and each call-out lists exactly the pieces added in that frame.", "section": "layout" },
+      { "name": "The Flat Faces Rule", "body": "No gradients on surfaces. The only radial pattern is the stud dot field. No hard offset shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do give every drawn thing an ink keyline (2px; 3px at page scale).",
+      "Do use bricks only where a piece is placed or counted: scenes, call-outs, inventory, progress.",
+      "Do use yellow for current and chosen states and red-ink for the single primary action.",
+      "Do write in plain words first; put jargon in secondary detail.",
+      "Do keep step 1 red and draw ghosts as dashed ink with a 28% white fill.",
+      "Do keep the app on pale sky with no stud dots; reserve stud dots for landing pages."
+    ],
+    "donts": [
+      "Don't use bricks as decorative bullets or icons; that reads as toy trade dress.",
+      "Don't use gradients, hard offset shadows, or soft card shadows.",
+      "Don't add kickers or eyebrows above headings.",
+      "Don't stagger or choreograph app motion; only pieces drop, and only once.",
+      "Don't animate pieces that are above the fold on load to a hidden state; draw them by default."
+    ]
+  }
+}

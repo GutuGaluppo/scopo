@@ -1,9 +1,9 @@
 // Copy for the landing page. Strings follow the "pt|en" convention.
 export const howItWorks = [
   { title: 'Responda em linguagem simples|Answer in plain words', text: 'Uma pergunta por seção, com exemplos e uma saída quando você não souber.|One question per section, with examples and a way out when you are not sure.' },
-  { title: 'O fluxo se adapta|The flow adapts', text: 'Pagamentos abrem perguntas específicas. Seções irrelevantes ficam de fora.|Payments open payment questions. Irrelevant sections stay out of the way.' },
-  { title: 'Revise o blueprint|Review the blueprint', text: 'Cada resposta fica agrupada e editável antes da exportação.|Every answer is grouped and editable before export.' },
-  { title: 'Leve o Markdown|Take the Markdown', text: 'Um PROJECT_BRIEF.md estruturado, pronto para a primeira sprint.|A structured PROJECT_BRIEF.md, ready for the first sprint.' },
+  { title: 'As perguntas se ajustam a você|The questions adjust to you', text: 'Se você vai vender online, aparecem perguntas sobre pagamento. O que não se aplica fica de fora.|If you will sell online, questions about payment appear. Whatever does not apply stays out.' },
+  { title: 'Revise tudo antes de gerar|Review everything before generating', text: 'Suas respostas aparecem agrupadas por tema, e qualquer uma pode ser alterada.|Your answers appear grouped by topic, and any of them can be changed.' },
+  { title: 'Receba o documento pronto|Get the finished document', text: 'Um arquivo para entregar a quem vai construir o site, pronto para começar o trabalho.|A file to hand to whoever builds the site, ready to start the work.' },
 ]
 
 export const plainWordsPoints = [
@@ -17,3 +17,4 @@ export const deliverables = [
   { title: 'Arquitetura recomendada|Recommended architecture', text: 'Sugestões de tecnologia derivadas das suas respostas, sem você precisar decidir.|Technology suggestions derived from your answers, with no decision needed from you.' },
   { title: 'PROJECT_BRIEF.md', text: 'Um documento em Markdown para copiar ou baixar e entregar a quem vai construir o site.|A Markdown document to copy or download and hand to whoever builds the site.' },
 ]
+

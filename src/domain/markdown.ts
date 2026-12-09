@@ -38,3 +38,14 @@ export function generateMarkdown(answers: Answers, language: Language): string {
     '## Roadmap', '1. Discovery and content inventory', '2. Sitemap, wireframes, design system', '3. Page design and review', '4. Build and integrations', '5. QA, accessibility and performance pass', '6. Launch and post-launch monitoring',
   ].filter((line) => line !== null).join('\n')
 }
+
+export type MarkdownLineKind = 'title' | 'heading' | 'strong' | 'item' | 'text'
+
+// Coarse classification used to tint lines in the document previews.
+export function markdownLineKind(line: string): MarkdownLineKind {
+  if (line.startsWith('# ')) return 'title'
+  if (line.startsWith('## ')) return 'heading'
+  if (line.startsWith('**')) return 'strong'
+  if (line.startsWith('- ') || /^\d+\. /.test(line)) return 'item'
+  return 'text'
+}
