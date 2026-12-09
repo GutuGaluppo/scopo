@@ -14,7 +14,7 @@ interface State {
 
 type Action =
   | { type: 'set-language'; language: Language }
-  | { type: 'start' }
+  | { type: 'start'; name?: string }
   | { type: 'demo' }
   | { type: 'home' }
   | { type: 'go'; step: number }
@@ -44,7 +44,7 @@ function restoreState(): State {
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'set-language': return { ...state, language: action.language }
-    case 'start': return { ...state, screen: 'flow', step: 0, answers: {} }
+    case 'start': return { ...state, screen: 'flow', step: 0, answers: action.name?.trim() ? { name: action.name.trim() } : {} }
     case 'demo': return { ...state, screen: 'review', answers: sampleAnswers }
     case 'home': return initialState
     case 'go': return { ...state, screen: 'flow', step: Math.max(0, Math.min(action.step, steps.length - 1)) }
@@ -95,7 +95,7 @@ export function useBriefBuilder() {
     visibleQuestions,
     progress,
     setLanguage: (language: Language) => dispatch({ type: 'set-language', language }),
-    start: () => dispatch({ type: 'start' }),
+    start: (name?: string) => dispatch({ type: 'start', name }),
     demo: () => dispatch({ type: 'demo' }),
     home: () => dispatch({ type: 'home' }),
     go: (step: number) => dispatch({ type: 'go', step }),

@@ -6,8 +6,9 @@
 
 html {
   min-width: 20rem;
-  background: var(--color-bg);
-  scroll-behavior: smooth;
+  background: var(--sky);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink) var(--sky-pale);
 }
 
 body:has(dialog[open]) {
@@ -18,54 +19,198 @@ body {
   margin: 0;
   min-width: 20rem;
   min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--sky);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.55;
-  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--red);
+}
+
+/* The stud grid that rules every page */
+.stud-grid {
+  background-color: var(--sky);
+  background-image: radial-gradient(circle at center, var(--stud) 2.5px, transparent 3px);
+  background-size: var(--stud-size) var(--stud-size);
+  background-position: calc(var(--stud-size) / -2) calc(var(--stud-size) / -2);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
-}
-
-button {
   color: inherit;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 0.125rem solid var(--color-accent);
-  outline-offset: 0.125rem;
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: var(--line-bold) solid var(--blue);
+  outline-offset: 3px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--ink) padding-box;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons: moulded parts with a keyline. Pressing seats them onto the studs. */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1.375rem;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-m);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+}
+
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.btn--primary {
+  background: var(--red-ink);
+  color: #fff;
+}
+
+.btn--ghost {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.btn--small {
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: #a92216;
   }
-  to {
+
+  .btn--ghost:hover {
+    background: var(--yellow-pale);
+  }
+
+  .btn--quiet:hover {
+    color: var(--ink);
+  }
+}
+
+/* A piece dropping onto its seat: fall along the arrow, settle 2px, rest. */
+@keyframes piece-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--drop, -48px), 0);
+  }
+  30% {
     opacity: 1;
+  }
+  82% {
+    transform: translate3d(0, 2px, 0);
+  }
+  100% {
     transform: none;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
+}
+
+/* Review and brief screens: entered rarely, from a deliberate action */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

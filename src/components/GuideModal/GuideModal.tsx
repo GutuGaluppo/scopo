@@ -1,18 +1,19 @@
 import { useEffect, useRef } from 'react'
 import { translate } from '../../domain/i18n'
 import type { Language, StepGuide } from '../../types/brief'
+import { Close, Question } from '../Icons/Icons'
 import './guide-modal-style.css'
 
 interface Props {
   open: boolean
   language: Language
-  kicker: string
+  context: string
   title: string
   guide: StepGuide
   onClose: () => void
 }
 
-export function GuideModal({ open, language, kicker, title, guide, onClose }: Props) {
+export function GuideModal({ open, language, context, title, guide, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const en = language === 1
 
@@ -26,11 +27,12 @@ export function GuideModal({ open, language, kicker, title, guide, onClose }: Pr
   return <dialog ref={dialogRef} className="guide-modal" aria-labelledby="guide-modal-title" onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
     <div className="guide-modal__panel">
       <header className="guide-modal__header">
+        <span className="guide-modal__mark" aria-hidden="true"><Question /></span>
         <div>
-          <p className="guide-modal__kicker">{kicker}</p>
           <h2 id="guide-modal-title">{title}</h2>
+          <p className="guide-modal__context">{context}</p>
         </div>
-        <button className="guide-modal__close" onClick={onClose} aria-label={en ? 'Close' : 'Fechar'}>×</button>
+        <button className="guide-modal__close" onClick={onClose} aria-label={en ? 'Close' : 'Fechar'}><Close /></button>
       </header>
       <div className="guide-modal__body">
         <p className="guide-modal__intro">{translate(guide.intro, language)}</p>
@@ -43,7 +45,7 @@ export function GuideModal({ open, language, kicker, title, guide, onClose }: Pr
         </ul>
       </div>
       <footer className="guide-modal__footer">
-        <button onClick={onClose}>{en ? 'Got it, back to the form' : 'Entendi, voltar ao formulário'}</button>
+        <button className="btn btn--primary" onClick={onClose}>{en ? 'Got it, back to the form' : 'Entendi, voltar ao formulário'}</button>
       </footer>
     </div>
   </dialog>
