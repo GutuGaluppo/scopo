@@ -102,7 +102,8 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(2rem, 4vw, 4rem);
-  min-height: calc(100svh - 3.5rem);
+  /* Fill the first screen, but never stretch into empty sky on tall windows */
+  min-height: min(calc(100svh - 3.5rem), 52rem);
   padding-block: clamp(1.5rem, 3vw, 2.5rem) !important;
 }
 
@@ -725,6 +726,50 @@
 
   .spread__frame:nth-child(n + 3) {
     border-top: var(--line) solid var(--ink);
+  }
+}
+
+/* The inventory overlays the build only while the scene column is wide
+   enough to keep it clear of the hovering red block (88rem and up).
+   Narrower, it becomes a parts strip under the scene. */
+@media (min-width: 40.0625rem) and (max-width: 88rem) {
+  .inventory {
+    position: static;
+    display: grid;
+    grid-template-columns: auto minmax(9rem, 13rem);
+    grid-template-rows: auto auto;
+    column-gap: 1.25rem;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .inventory h2 {
+    grid-column: 1 / -1;
+  }
+
+  .inventory__pieces {
+    grid-template-columns: repeat(8, 1.5rem);
+    align-self: center;
+    margin: 0.375rem 0 0;
+  }
+
+  .inventory dl {
+    align-self: center;
+    margin-top: 0.375rem;
+    padding: 0 0 0 1rem;
+    border-top: 0;
+    border-left: var(--line) solid var(--ink);
+  }
+}
+
+/* Two columns with the strip: size the build by the window height too, so
+   the model and its parts strip fit on the first screen of short laptops. */
+@media (min-width: 56.0625rem) and (max-width: 88rem) {
+  .hero__build {
+    justify-self: center;
+    width: min(100%, calc((100svh - 3.5rem - 12.5rem) / 0.97));
   }
 }
 
