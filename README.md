@@ -18,13 +18,13 @@ Brief Builder é um formulário guiado que transforma respostas em linguagem sim
 
 ## Funcionalidades
 
-- **Landing page** com o link para iniciar o formulário, explicação do fluxo e uma prévia real do briefing gerado.
+- **Landing page em forma de manual de montagem:** o campo do nome do projeto já inicia o formulário (e preenche a primeira resposta), quatro quadros mostram o fluxo peça por peça e a última página liga cada peça do modelo a um trecho real do briefing gerado.
 - **15 etapas de perguntas simples**, do nome do projeto até domínio, orçamento e prazo, mais uma etapa final de revisão.
 - **Fluxo adaptativo:** algumas respostas abrem perguntas extras (por exemplo, marcar "Pagamentos" pergunta as formas de pagamento) e seções irrelevantes ficam de fora.
 - **Modo "palavras simples" para pessoas não técnicas:** cada etapa tem um botão que abre um modal com a explicação do que está sendo perguntado e exemplos do dia a dia.
 - **Helper text nos campos livres:** sites de referência, palavras-chave, concorrentes, nome, endereço, público e domínio trazem uma dica curta abaixo do campo.
 - **Saída "Não sei — recomende para mim"** nas perguntas mais técnicas.
-- **Blueprint revisável:** todas as respostas agrupadas por tema, com edição direta antes de gerar o documento.
+- **Revisão antes de gerar:** todas as respostas agrupadas por tema, com edição direta antes de gerar o documento.
 - **Arquitetura recomendada,** derivada das respostas (frontend, CMS, banco de dados, hospedagem, autenticação, analytics).
 - **Exportação em Markdown:** copiar ou baixar o `PROJECT_BRIEF.md`.
 - **Português e inglês,** disponíveis em um menu de seleção de idioma em qualquer tela.
@@ -35,9 +35,9 @@ Brief Builder é um formulário guiado que transforma respostas em linguagem sim
 
 ### Formulário
 
-Uma pergunta por bloco, coluna de conteúdo centralizada, sidebar fixa com progresso e navegação entre etapas, e o botão de ajuda em cada etapa.
+Uma pergunta por bloco, coluna de conteúdo centralizada e o botão de ajuda em cada etapa. A sidebar fixa mostra o progresso como 15 encaixes, que ganham a cor da peça de cada etapa respondida, e permite navegar entre as etapas.
 
-![Formulário com a sidebar de etapas e o botão de explicação em palavras simples](docs/screenshots/form.png)
+![Formulário na etapa 5, com a sidebar de progresso em encaixes e o botão de explicação em palavras simples](docs/screenshots/form.png)
 
 ### Explicação em palavras simples
 
@@ -53,11 +53,11 @@ Campos livres têm uma dica informativa abaixo do input, ligada ao campo por `ar
 
 ### Revisão e briefing
 
-Ao final, o blueprint agrupa as respostas por tema, com um botão de edição em cada grupo, e a arquitetura recomendada logo abaixo. Em seguida, o `PROJECT_BRIEF.md` fica pronto para copiar ou baixar.
+Ao final, a revisão ("Seu site, montado") agrupa as respostas por tema, com um botão de edição em cada grupo, e a arquitetura recomendada logo abaixo. Em seguida, o `PROJECT_BRIEF.md` fica pronto para copiar ou baixar.
 
-| Blueprint | `PROJECT_BRIEF.md` |
+| Revisão | `PROJECT_BRIEF.md` |
 |---|---|
-| ![Tela de revisão com o blueprint do site](docs/screenshots/review.png) | ![Tela com o PROJECT_BRIEF.md gerado](docs/screenshots/brief.png) |
+| ![Tela de revisão com as respostas agrupadas por tema](docs/screenshots/review.png) | ![Tela com o PROJECT_BRIEF.md gerado](docs/screenshots/brief.png) |
 
 ### Mobile
 
@@ -117,7 +117,7 @@ São sugestões, não decisões: a tela de revisão deixa isso explícito.
 | 13 | Analytics | Se querem acompanhar visitantes e com quais ferramentas |
 | 14 | Infraestrutura | Hospedagem existente e prioridade de infraestrutura |
 | 15 | Domínio | Domínio, orçamento, prazo e quem faz a manutenção |
-| 16 | Revisão | Blueprint com todas as respostas e a arquitetura recomendada |
+| 16 | Revisão | Todas as respostas agrupadas e a arquitetura recomendada |
 
 Perguntas condicionais aparecem só quando fazem sentido, por exemplo: endereço atual (se já existe um site), formas de pagamento (se marcou pagamentos ou carrinho), métodos de login e níveis de acesso (se há contas de usuário), ferramentas de analytics (se quer acompanhar visitantes) e privacidade e consentimento (se coleta dados pessoais).
 
@@ -159,18 +159,22 @@ src/
 ├── App.tsx                    # Escolhe a tela a partir do estado
 ├── main.tsx                   # Entrada; monta o app e o Vercel Analytics
 ├── components/
-│   ├── LandingPage/           # Landing com o link para iniciar o formulário
+│   ├── LandingPage/           # Landing (manual de montagem) e cenas isométricas
+│   ├── Brick/                 # Peças isométricas em SVG, setas e marca
+│   ├── Icons/                 # Ícones de traço usados no app
 │   ├── Sidebar/               # Progresso e navegação entre etapas (desktop)
 │   ├── MobileHeader/          # Cabeçalho equivalente no celular
 │   ├── FlowScreen/            # Uma etapa do formulário + botão de ajuda
 │   ├── QuestionField/         # Renderiza cada tipo de pergunta e o helper text
 │   ├── GuideModal/            # Modal "em palavras simples" (<dialog> nativo)
-│   ├── ReviewScreen/          # Blueprint e arquitetura recomendada
+│   ├── LanguageSelect/        # Menu de idioma (PT/EN)
+│   ├── ReviewScreen/          # Revisão e arquitetura recomendada
 │   └── BriefScreen/           # PROJECT_BRIEF.md: copiar e baixar
 ├── data/
 │   ├── steps.ts               # As 15 etapas e suas perguntas
 │   ├── guides.ts              # Explicações e exemplos por etapa
 │   ├── landing.ts             # Textos da landing page
+│   ├── pieces.ts              # Cor da peça de cada etapa
 │   └── sample.ts              # Respostas do "exemplo preenchido"
 ├── domain/
 │   ├── architecture.ts        # Recomendação de arquitetura
